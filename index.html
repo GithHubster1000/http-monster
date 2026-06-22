@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+<main class="pet-console">
+    <h1>This is the http monster.</h1>
+    <p class="subtitle">He's a very good boy.</p>
+
+    <div class="pet-screen">
+        <img id="main-image" src="smile.png" alt="A smiling face">
+    </div>
+
+    <table>
+    <tr>
+        <td>Happiness</td>
+        <td id="happiness">50</td>
+    </tr>
+    <tr>
+        <td>Hunger</td>
+        <td id="hunger">50</td>
+    </tr>
+    <tr>
+        <td>Energy</td>
+        <td id="energy">50</td>
+    </tr>
+    </table>
+
+    <div class="action-buttons">
+        <button class="feed-button" onclick="feed()">Feed</button>
+        <button class="walk-button" onclick="walk()">Walk</button>
+        <button class="sleep-button" onclick="sleep()">Sleep</button>
+    </div>
+
+    <button class="danger-button" id="image-button" onclick="doNotPress()">Do Not Press</button>
+</main>
+
+<script>
+let happiness = Number(localStorage.getItem("happiness") ?? 50);
+let hunger = Number(localStorage.getItem("hunger") ?? 50);
+let energy = Number(localStorage.getItem("energy") ?? 50);
+let isSleeping = localStorage.getItem("isSleeping") === "true";
+    function keepInRange(number) {
+        return Math.max(0, Math.min(100, number));
+    }
+
+function updateStats() {
+    document.getElementById("happiness").textContent = happiness;
+    document.getElementById("hunger").textContent = hunger;
+    document.getElementById("energy").textContent = energy;
+
+    updateFace();
+    saveGame();
+}
+
+function feed() {
+    wakeUp();
+    hunger = keepInRange(hunger - 50);
+    happiness = keepInRange(happiness + 10);
+    updateStats();
+}
+
+function walk() {
+    wakeUp();
+    happiness = keepInRange(happiness + 10);
+    hunger = keepInRange(hunger + 20);
+    energy = keepInRange(energy - 25);
+    updateStats();
+}
+
+function sleep() {
+    energy = 100;
+    isSleeping = true;
+    updateStats();
+}
+
+function doNotPress() {
+    wakeUp();
+
+    const button = document.getElementById("image-button");
+
+    if (button.textContent === "Do Not Press") {
+        happiness = 0;
+        button.textContent = "I'm Sorry";
+    } else {
+        happiness = keepInRange(happiness + 50);
+        button.textContent = "Do Not Press";
+    }
+
+    updateStats();
+}
+
+function wakeUp() {
+    isSleeping = false;
+}
+
+function updateFace() {
+    const image = document.getElementById("main-image");
+
+    if (isSleeping || energy === 0) {
+        image.src = "sleeping.png";
+    } else if (hunger >= 80) {
+        image.src = "hungry.png";
+    } else if (happiness < 30) {
+        image.src = "angry.png";
+    } else if (happiness <= 70) {
+        image.src = "neutral.png";
+    } else {
+        image.src = "smile.png";
+    }
+}
+
+function saveGame() {
+    localStorage.setItem("happiness", happiness);
+    localStorage.setItem("hunger", hunger);
+    localStorage.setItem("energy", energy);
+    localStorage.setItem("isSleeping", isSleeping);
+}
+
+updateStats();
+
+</script>
+
+</body>
+</html>

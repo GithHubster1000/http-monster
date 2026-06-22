@@ -1,0 +1,105 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #252538;
+}
+
+.pet-console {
+    width: 420px;
+    margin: 30px 15px;
+    padding: 32px;
+    background-color: #888888;
+    border: 6px solid #2e2e2e;
+    border-radius: 36px;
+    box-shadow: 0 14px 0 #0d0e17;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.subtitle {
+    margin: 8px 0 24px;
+}
+
+.pet-screen {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 6px solid #2e2e2e;
+    border-radius: 18px;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #c5c5c5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+td {
+    border: 2px solid #2e2e2e;
+    padding: 12px;
+    font-weight: bold;
+}
+
+td:first-child {
+    text-align: left;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.action-buttons button {
+    flex: 1;
+}
+
+.feed-button {
+    background-color: #df8738;
+}
+
+.walk-button {
+    background-color: #4d9c62;
+}
+
+.sleep-button {
+    background-color: #537fc4;
+}
+
+.danger-button {
+    margin-top: 24px;
+    background-color: #c94747;
+}
